@@ -228,6 +228,38 @@ canvas {
 
 .finale-btn.hidden { display: none; }
 
+/* ---------- Zoom buttons ---------- */
+.zoom-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+  z-index: 60;
+  pointer-events: auto;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.zoom-btn:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(0, 243, 255, 0.35); background: rgba(255,255,255,0.12); }
+.zoom-btn:active { transform: scale(0.95); }
+
+.zoom-in { bottom: 110px; right: 30px; }
+.zoom-out { bottom: 30px; right: 30px; }
+
+@media (max-width: 768px) {
+  .zoom-btn { width: 48px; height: 48px; font-size: 1.4rem; }
+  .zoom-in { bottom: 90px; right: 20px; }
+  .zoom-out { bottom: 20px; right: 20px; }
+}
+
 /* ---------- Level Sections (for scroll) ---------- */
 .level-section {
   min-height: 100vh;
