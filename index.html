@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAHMAND — Atom to Universe</title>
+  <meta name="description" content="A cinematic 3D scroll journey from a single atom to the observable universe." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Pin exact versions
+    window.THREE_VERSION = '0.158.0';
+    window.GSAP_VERSION = '3.12.5';
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Cinematic Intro Overlay -->
+  <div id="intro">
+    <div class="intro-content">
+      <div class="intro-badge">BRAHMAND</div>
+      <h1 id="intro-title">एक परमाणु से Observable Universe तक</h1>
+      <p id="intro-sub">एक सतत 3D स्क्रॉल यात्रा — Premium Sci-Fi अनुभव</p>
+      <button id="begin-btn">Begin Journey</button>
+      <div class="intro-hint">Scroll to travel • Drag to rotate • Tap to explore</div>
+    </div>
+    <button id="sound-btn" class="sound-btn">🔊 Sound On</button>
+  </div>
+
+  <!-- UI Overlay (visible after intro) -->
+  <div id="ui" class="hidden">
+    <div class="scale-meter">
+      <span id="scale-label">10⁻¹⁰ m</span>
+      <span id="scale-value">Atom</span>
+    </div>
+    <div class="nav-dots" id="nav-dots"></div>
+    <button id="sound-toggle" class="sound-btn">🔊</button>
+    <button id="finale-btn" class="finale-btn hidden">You are here</button>
+  </div>
+
+  <!-- Canvas container -->
+  <div id="canvas-container"></div>
+
+  <!-- Scroll sections for ScrollTrigger -->
+  <div class="scroll-spacer" id="section-intro"></div>
+  <section class="level-section" data-level="0" data-scale="1e-10" data-name="Atom">
+    <div class="level-content">
+      <h2>Atom</h2>
+      <p class="fact">एक परमाणु का नाभिक धनावेशित प्रोटॉन और उदासीन न्यूट्रॉन से बना होता है, जिसके चारों ओर इलेक्ट्रॉन बादल घूमते रहते हैं। स्तर: 10⁻¹⁰ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="1" data-scale="1e-9" data-name="DNA">
+    <div class="level-content">
+      <h2>DNA</h2>
+      <p class="fact">DNA एक दोहरी सर्पिल (double helix) है जो आनुवंशिक जानकारी को संग्रहीत करता है। स्तर: 10⁻⁹ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="2" data-scale="1e-5" data-name="Cell">
+    <div class="level-content">
+      <h2>Cell</h2>
+      <p class="fact">कोशिका जीवन की मूल इकाई है, जिसमें झिल्ली और विभिन्न अंगक (organelles) होते हैं। स्तर: 10⁻⁵ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="3" data-scale="1e0" data-name="Human">
+    <div class="level-content">
+      <h2>Human</h2>
+      <p class="fact">मनुष्य हज़ारों कणों से बनी एक आकृति है जो चेतना और ब्रह्मांड को अनुभव करती है। स्तर: 10⁰ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="4" data-scale="1e4" data-name="City">
+    <div class="level-content">
+      <h2>City</h2>
+      <p class="fact">नीन रात का शहर जिसमें चलते यातायात संकेत और चमकती इमारतें हैं। स्तर: 10⁴ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="5" data-scale="1e7" data-name="Earth">
+    <div class="level-content">
+      <h2>Earth</h2>
+      <p class="fact">पृथ्वी में वायुमंडल की चमक, बादल और दिन/रात की तरफ है। स्तर: 10⁷ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="6" data-scale="1e13" data-name="Solar System">
+    <div class="level-content">
+      <h2>Solar System</h2>
+      <p class="fact">सूर्य और परिक्रमा करते ग्रहों की प्रणाली। स्तर: 10¹³ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="7" data-scale="1e21" data-name="Milky Way">
+    <div class="level-content">
+      <h2>Milky Way</h2>
+      <p class="fact">क्षुद्रकों से बना स्पाइरल आकाशगंगा। स्तर: 10²¹ मीटर</p>
+    </div>
+  </section>
+  <section class="level-section" data-level="8" data-scale="1e27" data-name="Observable Universe">
+    <div class="level-content">
+      <h2>Observable Universe</h2>
+      <p class="fact">चमकता हुआ ब्रह्मांडीय जाल — हम जो कुछ देख सकते हैं उसका विस्तार। स्तर: 10²⁷ मीटर</p>
+    </div>
+  </section>
+  <div class="scroll-spacer" id="section-outro"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
